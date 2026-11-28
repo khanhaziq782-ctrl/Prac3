@@ -1,4 +1,4 @@
-"""Parser and evaluator for the educational configuration language, variant 23."""
+"""Parser and evaluator for the educational configuration language variant23."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def _evaluate(node: Tree | Token, constants: dict[str, Any]) -> Any:
 
 
 def parse_config(source: str) -> Any:
-    """Parse source text, evaluate constants and return its single root value."""
+    """Parse source textevaluate constant and return it single root value."""
     try:
         syntax = _PARSER.parse(source)
     except LarkError as exc:
@@ -90,7 +90,7 @@ def parse_config(source: str) -> Any:
 
     if len(root_values) != 1:
         raise ConfigError(
-            "The input must contain exactly one root value " "(normally a dictionary)"
+            "input must contain exactly 1 root value ""(normallyadictionary)"
         )
     return root_values[0]
 
