@@ -55,16 +55,6 @@ def _evaluate(node: Tree | Token, constants: dict[str, Any]) -> Any:
         if name not in constants:
             raise ConfigError(f"Undefined constant: '{name}'")
         return constants[name]
-    if node.data == "dictionary":
-        result = {}
-        for pair in node.children:
-            if pair is None:
-                continue
-            key = str(pair.children[0])
-            if key in result:
-                raise ConfigError(f"Duplicate dictionary key: '{key}'")
-            result[key] = _evaluate(pair.children[1], constants)
-        return result
     if node.data == "pair":
         return str(node.children[0]), _evaluate(node.children[1], constants)
     raise ConfigError(f"Unsupported syntax element: {node.data}")
