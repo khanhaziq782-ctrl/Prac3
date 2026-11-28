@@ -79,7 +79,6 @@ def parse_config(source: str) -> Any:
 
     constants: dict[str, Any] = {}
     root_values = []
-
     for item in syntax.children:
         if isinstance(item, Tree) and item.data == "const_decl":
             name = str(item.children[0])
